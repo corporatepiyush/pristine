@@ -1,0 +1,5 @@
+with-ok 7
+with-err (err :second "bad second")
+on-err (err :second "bad second")
+done
+Exit Result: nil

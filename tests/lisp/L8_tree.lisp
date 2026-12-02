@@ -1,0 +1,12 @@
+;; L8: AVL tree insert / in-order / duplicate keys
+(def t (make-tree 5 :five 3 :three 8 :eight 1 :one 9 :nine))
+(println "tree" (len t) t)
+(println "in-order" (tree/in-order t))
+(tree/insert t 4 :four)
+(tree/insert t 5 :FIVE)
+(println "after" (len t) (tree/in-order t))
+(def t2 #tree{2 :b 1 :a})
+(println "literal" (tree/in-order t2) (len t2))
+(def t3 (make-tree))
+(println "empty" (len t3) (tree/in-order t3))
+(println "done")

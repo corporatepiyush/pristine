@@ -1,0 +1,15 @@
+ints 0 1 -1 42 2147483647 -2147483648 9223372036854775807
+suffix 42u8 255u8 65535u16 4294967295u32 18446744073709551615u64 127i8 -128i8 32767i16 -32768i16 2147483647i32 -2147483648i32 123456789 -987654321
+hex 0 255 3735928559 18446744073709551615u64
+floats 0.0 1.0 -1.5 3.14159 2.5f32 1.25
+bool-nil true false nil
+keywords :alpha :beta-2 :with? :x/y
+strings plain tab	here nl
+line quote"inside back\slash
+empty  0u64
+quote foo [1 2 [3 4]] [array a b] [hash-map :k v]
+quasiquote [1 2 3 4]
+vec-literal [1 2 3] 3u64
+comment 7
+done
+Exit Result: nil

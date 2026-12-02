@@ -1,0 +1,12 @@
+;; L4: ByteBuf, views, str<->bytes, crc32
+(def b (str->u8 "hello world"))
+(println "bytes" b (len b) (get b 0) (get b 4) (get b 99) (u8->str b))
+(def v (u8-view b 6 5))
+(println "view" v (u8->str v))
+(println "crc" (c.crypto/crc32 b) (c.crypto/crc32 "hello world") (c.crypto/crc32 ""))
+(def s (slice b 6 11))
+(println "slice" s (u8->str s))
+(println "literal" (len #u8[65 66 67]) (u8->str #u8[65 66 67]) (get #u8[65 66 67] 1))
+(println "empty-buf" (len (str->u8 "")) (len (u8-array 0u64)))
+(println "trunc" (u8->str b 5))
+(println "done")

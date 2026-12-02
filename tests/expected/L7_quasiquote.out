@@ -1,0 +1,7 @@
+qq [1 2 5 7 8 9]
+qq-list [a b "cd"]
+qq-nested [x [y 3]]
+thread 12 12
+quote [a b] [1 2]
+done
+Exit Result: nil

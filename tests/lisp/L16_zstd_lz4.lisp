@@ -1,0 +1,10 @@
+;; L16: zstd and lz4 frame round-trips with explicit decompression limits
+(def text "hello hello hello hello zstd lz4")
+(def raw (str->u8 text))
+(def z (codec/zstd raw))
+(def l (codec/lz4 raw))
+(println "zstd" (> (len z) 0) (= (u8->str (codec/unzstd z)) text))
+(println "lz4" (> (len l) 0) (= (u8->str (codec/unlz4 l)) text))
+(println "limits" (is-err? (codec/unzstd z 4)) (is-err? (codec/unlz4 l 4)))
+(println "bad" (is-err? (codec/unzstd (u8-array 1 2 3))) (is-err? (codec/unlz4 (u8-array 1 2 3))))
+(println "done")

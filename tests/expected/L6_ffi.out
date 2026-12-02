@@ -1,0 +1,5 @@
+strlen 0i32 5i32 11i32
+abs 42i32 7i32
+pow 1024.0 3.0
+done
+Exit Result: nil

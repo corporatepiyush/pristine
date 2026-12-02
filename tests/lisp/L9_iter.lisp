@@ -1,0 +1,11 @@
+;; L9: iterator combinators and laziness
+(println "map" (iter/into-array (iter/map (fn [x] (* x x)) [1 2 3 4])))
+(println "filter" (iter/into-array (iter/filter (fn [x] (= 0 (% x 2))) [1 2 3 4 5 6])))
+(println "take" (iter/into-array (iter/take 3 [10 20 30 40])) (iter/into-array (iter/take 10 [1 2])))
+(println "reduce" (iter/reduce (fn [acc x] (+ acc x)) 0 [1 2 3 4 5]) (iter/reduce (fn [acc x] (+ acc x)) 100 []))
+(println "chain" (iter/reduce (fn [a x] (+ a x)) 0 (iter/filter (fn [x] (> x 10)) (iter/map (fn [x] (* 10 x)) [1 2 3 4]))))
+(def make-gen (fn [n] (let [i {:v 0}] (iter/from-fn (fn [] (let [v (get i :v)] (if (< v n) (do (assoc i :v (+ v 1)) v) :iter/done)))))))
+(println "gen" (iter/into-array (make-gen 5)) (iter/into-array (make-gen 0)))
+(println "gen-take" (iter/into-array (iter/take 3 (make-gen 1000))))
+(println "ensure" (len (iter/into-array (iter/ensure [1 2 3]))) (len (iter/into-array (iter/ensure (hash-set 1 2 3)))))
+(println "done")

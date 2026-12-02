@@ -1,0 +1,8 @@
+get 10 2 3 nil :none
+len 3u64 0u64
+nested {:inner 7}
+assoc-ret 2
+empty-key :nil-key
+set-struct nil
+done
+Exit Result: nil

@@ -1,0 +1,5 @@
+;; B04: closure counter, 1M calls  (closures, upvalues, ARC)
+(def make-counter (fn [] (let [cell {:n 0}] (fn [] (let [v (+ (get cell :n) 1)] (assoc cell :n v) v)))))
+(def c (make-counter))
+(def run (fn [n] (loop [i 0 acc 0] (if (= i n) acc (recur (+ i 1) (+ acc (c)))))))
+(println "RESULT" (run 1000000))

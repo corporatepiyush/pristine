@@ -1,0 +1,8 @@
+one 11
+two 30
+rest 5u64
+rest-empty 3
+guards :neg :zero :pos
+wrong true true true
+done
+Exit Result: nil

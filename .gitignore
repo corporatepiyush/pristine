@@ -1,0 +1,24 @@
+.DS_Store
+.build/
+.swiftpm/
+*.dSYM/
+*.o
+pristine
+pristine_*
+!pristine_baseline_ref
+tests/tmp/
+linux/build/
+optimized/pristine_opt_v1
+
+reports/audit/
+
+# Repository scope: product/build/test source only.
+docs/
+reports/
+baseline/
+linux/
+optimized/
+pristine_baseline_ref
+REDESIGN_PLAN.md
+OPTIMIZATION_PLAN.md
+PERF_LOG.md

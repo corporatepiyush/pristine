@@ -1,0 +1,6 @@
+vals 42 (err :code "msg")
+pred false true false false
+nested false
+match 6 (err :x "y")
+done
+Exit Result: nil

@@ -1,0 +1,10 @@
+;; L2: branching, do, nested let, shadowing
+(println "if" (if true 1 2) (if false 1 2) (if nil 1 2) (if 0 1 2) (if "" 1 2))
+(println "if-else-missing" (if false 1))
+(println "when" (when true 1 2 3) (when false 1 2))
+(println "unless" (unless false 4 5) (unless true 4))
+(println "do" (do 1 2 3) (do))
+(println "let" (let [a 1 b (+ a 1)] (* a b)))
+(println "shadow" (let [x 1] (let [x 2] x)) (let [x 1] (let [x (+ x 1)] x)))
+(println "cond" (cond false 1 false 2 true 3) (cond false 1 :else 9) (cond false 1))
+(println "done")

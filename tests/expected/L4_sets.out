@@ -1,0 +1,5 @@
+set 5u64 0u64 1u64
+sum 15
+dup-sum 15
+done
+Exit Result: nil

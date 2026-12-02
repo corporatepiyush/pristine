@@ -1,0 +1,11 @@
+;; L13: portable hash/HMAC/hex/random primitives
+(def abc (str->u8 "abc"))
+(println "backend" (> (len (crypto/backend)) 0))
+(println "sha256" (crypto/hex (crypto/sha256 abc)))
+(println "sha512" (len (crypto/sha512 abc)))
+(println "hmac" (crypto/hex (crypto/hmac-sha256 (str->u8 "key") abc)))
+(println "hex" (crypto/hex (crypto/unhex "00ff10")))
+(println "equal" (crypto/equal? (crypto/sha256 abc) (crypto/sha256 abc)) (crypto/equal? abc (str->u8 "abd")))
+(println "random" (= (len (crypto/random 32)) 32u64))
+(println "bad" (is-err? (crypto/unhex "zz")))
+(println "done")

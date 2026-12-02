@@ -1,0 +1,12 @@
+;; L10: zlib/gzip codecs, empty input, explicit output limits, corrupt input
+(def text "hello hello hello hello hello hello")
+(def raw (str->u8 text))
+(def z (codec/deflate raw))
+(def gz (codec/gzip raw))
+(println "deflate" (> (len z) 0) (= (u8->str (codec/inflate z)) text))
+(println "gzip" (> (len gz) 0) (= (u8->str (codec/gunzip gz)) text))
+(println "empty" (len (codec/inflate (codec/deflate (u8-array 0)))))
+(println "limit" (is-err? (codec/inflate z 4)))
+(println "bad" (is-err? (codec/inflate (u8-array 1 2 3))))
+(println "version" (> (len (codec/zlib-version)) 0))
+(println "done")

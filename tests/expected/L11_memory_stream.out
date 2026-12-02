@@ -1,0 +1,4 @@
+short [12u64 "hello stream"]
+empty [0u64 ""]
+done
+Exit Result: nil

@@ -1,0 +1,8 @@
+map [1 4 9 16]
+filter [3 6 9]
+reduce 15
+pipeline 90
+apply (err :not-callable "attempted to tail-call non-function value") (err :not-callable "attempted to tail-call non-function value")
+pred [4 8 12]
+done
+Exit Result: nil

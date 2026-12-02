@@ -1,0 +1,8 @@
+weak-nil #<weak nil> nil
+weak-alive #<weak alive> {:v 2}
+closures 11 12 13
+churn 30000u64
+schurn 28890u64
+view cdef
+done
+Exit Result: nil

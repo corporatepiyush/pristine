@@ -1,0 +1,8 @@
+arr [1 2 3 4 5] 5u64
+get 1 5 nil :dflt
+slice [2 3] [1 2 3 4 5] [] []
+empty 0u64
+nested [3]
+identity-eq true false
+done
+Exit Result: nil

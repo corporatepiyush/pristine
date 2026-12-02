@@ -1,0 +1,8 @@
+bfs [:a :b :c :d] [:d] []
+dijkstra 4u64 [:a :b :c :d]
+self 0u64 [:a]
+unreachable (err :no-path "destination unreachable")
+self-loop [:x :y :z]
+zero-weight 2u64
+done
+Exit Result: nil

@@ -1,0 +1,8 @@
+closure 15 6
+compose 11 12
+self-rec 3628800 1
+nested-closure 6
+counters 1 2 3 1
+hof-array 15 11 20
+done
+Exit Result: nil

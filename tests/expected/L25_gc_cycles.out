@@ -1,0 +1,8 @@
+array true true true
+map true true true
+closure true true
+reachable true true
+reachable-drop true
+soak true true true
+done
+Exit Result: nil

@@ -1,0 +1,12 @@
+;; L8: graph BFS / Dijkstra, unreachable, self-loop, zero weights
+(def g (make-graph :a [[:b 1u64] [:c 4u64]] :b [[:c 2u64] [:d 5u64]] :c [[:d 1u64]] :d []))
+(println "bfs" (graph/bfs g :a) (graph/bfs g :d) (graph/bfs g :missing))
+(def sp1 (graph/shortest-path g :a :d))
+(println "dijkstra" (get sp1 :cost) (get sp1 :path))
+(def sp2 (graph/shortest-path g :a :a))
+(println "self" (get sp2 :cost) (get sp2 :path))
+(println "unreachable" (graph/shortest-path g :d :a))
+(def g2 (make-graph :x [[:x 0u64] [:y 0u64]] :y [[:z 2u64]] :z []))
+(println "self-loop" (graph/bfs g2 :x))
+(println "zero-weight" (get (graph/shortest-path g2 :x :z) :cost))
+(println "done")

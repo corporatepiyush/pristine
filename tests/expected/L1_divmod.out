@@ -1,0 +1,6 @@
+int-div 3 -3 -3 3
+int-mod 1 -1 1 -1
+float-div 3.5 0.25 (err :div-by-zero "division by zero") (err :div-by-zero "division by zero")
+unsigned 3u64 1u64 14u64
+done
+Exit Result: nil

@@ -1,0 +1,5 @@
+;; L15: Argon2id raw and encoded hashes (libargon2, RFC-compatible PHC string)
+(println "argon2" (crypto/hex (crypto/argon2id (str->u8 "password") (str->u8 "somesalt") 2 64 1 32)))
+(println "encoded" (crypto/argon2id-encoded (str->u8 "password") (str->u8 "somesalt") 2 64 1 32))
+(println "short-salt" (is-err? (crypto/argon2id (str->u8 "password") (str->u8 "short") 2 64 1 32)))
+(println "done")

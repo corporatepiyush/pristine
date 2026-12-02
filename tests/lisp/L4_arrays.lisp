@@ -1,0 +1,11 @@
+;; L4: arrays, push, get, slice
+(def a (array 1 2 3))
+(array/push! a 4)
+(array/push! a 5)
+(println "arr" a (len a))
+(println "get" (get a 0) (get a 4) (get a 9) (get a 9 :dflt))
+(println "slice" (slice a 1 3) (slice a 0 10) (slice a 3 1) (slice a 5 5))
+(println "empty" (len (array)))
+(println "nested" (get (array (array 1 2) (array 3)) 1))
+(println "identity-eq" (= a a) (= (array 1 2) (array 1 2)))
+(println "done")

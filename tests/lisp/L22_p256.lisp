@@ -1,0 +1,7 @@
+;; L22: ECDSA P-256 keygen/sign/verify (SHA-256, DER signatures)
+(def kp (crypto/p256-keygen))
+(def msg (str->u8 "hello p256"))
+(def sig (crypto/p256-sign (get kp :private) msg))
+(println "p256" (crypto/p256-verify (get kp :public) msg sig)
+  (crypto/p256-verify (get kp :public) (str->u8 "bad") sig))
+(println "done")

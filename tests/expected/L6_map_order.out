@@ -1,0 +1,6 @@
+keys [:a :b :c :d]
+vals [1 2 3 4]
+assoc 20 4u64
+fmt {:a 1, :b 20, :c 3, :d 4}
+done
+Exit Result: nil

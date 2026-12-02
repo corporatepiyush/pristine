@@ -1,0 +1,6 @@
+ok-chain 26
+err-chain (err :second "bad second")
+try-val 11 (err :second "bad second")
+nested-try 3
+done
+Exit Result: nil

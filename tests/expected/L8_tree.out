@@ -1,0 +1,7 @@
+tree 5u64 #<avl-tree count=5>
+in-order [[1 :one] [3 :three] [5 :five] [8 :eight] [9 :nine]]
+after 6u64 [[1 :one] [3 :three] [4 :four] [5 :FIVE] [8 :eight] [9 :nine]]
+literal [[1 :a] [2 :b]] 2u64
+empty 0u64 []
+done
+Exit Result: nil

@@ -1,0 +1,6 @@
+bfs [:a :b :c :d]
+sp 4u64 [:a :b :c :d]
+where [:c]
+unreachable (err :no-path "destination unreachable")
+done
+Exit Result: nil

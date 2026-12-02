@@ -1,0 +1,15 @@
+;; L3: higher-order functions over iterators
+(def map-v (fn [f xs] (iter/into-array (iter/map f xs))))
+(def filter-v (fn [p xs] (iter/into-array (iter/filter p xs))))
+(def reduce-v (fn [f init xs] (iter/reduce f init xs)))
+(println "map" (map-v (fn [x] (* x x)) [1 2 3 4]))
+(println "filter" (filter-v (fn [x] (= 0 (% x 3))) [1 2 3 4 5 6 7 8 9]))
+(println "reduce" (reduce-v (fn [a x] (+ a x)) 0 [1 2 3 4 5]))
+(println "pipeline" (reduce-v (fn [a x] (+ a x)) 0
+                      (filter-v (fn [x] (> x 10))
+                        (map-v (fn [x] (* 10 x)) [1 2 3 4]))))
+(def apply2 (fn [f a b] (f a b)))
+(println "apply" (apply2 + 3 4) (apply2 * 3 4))
+(def make-pred (fn [n] (fn [x] (= 0 (% x n)))))
+(println "pred" (filter-v (make-pred 4) [1 2 4 8 9 12]))
+(println "done")

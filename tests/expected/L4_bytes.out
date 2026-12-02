@@ -1,0 +1,9 @@
+bytes #u8[len=11] 11u64 104u8 111u8 nil hello world
+view #u8[len=5 view] world
+crc 222957957u32 222957957u32 0u32
+slice #u8[len=5] world
+literal 3u64 ABC 66u8
+empty-buf 0u64 0u64
+trunc hello
+done
+Exit Result: nil

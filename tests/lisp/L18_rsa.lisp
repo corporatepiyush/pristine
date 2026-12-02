@@ -1,0 +1,12 @@
+;; L18: RSA-2048 keygen, PKCS#1 v1.5 SHA-256 signatures, OAEP encryption
+(def kp (crypto/rsa-keygen 2048))
+(def msg (str->u8 "hello rsa"))
+(def sig (crypto/rsa-sign (get kp :private) msg))
+(def ct (crypto/rsa-encrypt (get kp :public) msg))
+(println "rsa" (len sig) (len ct)
+  (crypto/rsa-verify (get kp :public) msg sig)
+  (crypto/rsa-verify (get kp :public) (str->u8 "bad") sig))
+(println "dec" (u8->str (crypto/rsa-decrypt (get kp :private) ct)))
+(println "tamper" (is-err? (crypto/rsa-decrypt (get kp :private) (u8-array 1 2 3))))
+(println "bad-bits" (is-err? (crypto/rsa-keygen 512)))
+(println "done")

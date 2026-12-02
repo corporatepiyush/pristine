@@ -1,0 +1,7 @@
+lit :other
+ok 6
+err (err :bad "boom")
+fallthrough :other
+nested-match 10
+done
+Exit Result: nil

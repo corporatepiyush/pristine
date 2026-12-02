@@ -1,0 +1,8 @@
+global-alias true true true true
+global-array-cycle true true true
+global-map-cycle true true true
+global-old-value true true
+global-old-drop true
+global-deque-cycle true true true
+done
+Exit Result: nil

@@ -1,0 +1,11 @@
+;; L5: `?` propagation and try-val inside functions
+(def step1 (fn [x] (ok (+ x 10))))
+(def step2 (fn [x] (err :second "bad second")))
+(def chain-ok (fn [] (let [a (step1? 5) b (step1? a)] (ok (+ b 1)))))
+(def chain-err (fn [] (let [a (step1? 5) b (step2? a)] (ok :never))))
+(def tv (fn [x] (try-val (if (= x 0) (step2 1) (step1 x)))))
+(println "ok-chain" (chain-ok))
+(println "err-chain" (chain-err))
+(println "try-val" (tv 1) (tv 0))
+(println "nested-try" (try-val (ok (ok 3))))
+(println "done")

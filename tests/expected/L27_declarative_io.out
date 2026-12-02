@@ -1,0 +1,29 @@
+read-len 11u64
+read-eq true
+read-twice true
+bytes 11u64 true
+lines-lf ["alpha" "beta"]
+lines-crlf ["one" "two"]
+lines-tail ["a" "b"]
+lines-empty []
+lines-blank ["" "" "x"]
+early-take ["alpha"]
+early-dropped true
+missing true true
+directory true
+scheme true
+bad-utf8 true
+bad-lines [(err :invalid-utf8 "line is not valid UTF-8")]
+limit-read true true
+limit-eq true
+limit-lines true
+limit-invalid true true true
+tcp-ok false false
+tcp-echo 4u64 ping
+tcp-eof 0u64
+connect-soak :done
+with-scope false
+connect-errors true true
+soak :done
+done
+Exit Result: nil

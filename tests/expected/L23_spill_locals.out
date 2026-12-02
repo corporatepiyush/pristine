@@ -1,0 +1,11 @@
+  outermost spilled locals v1 v320 = 1 320
+  nested-scope q1+q2 y5 = 32896 18464
+  total 1..320 = 51360
+  loop 0..49999 = 1249975000
+  iter/reduce 1+2+3+4 = 10
+  destructured 10+20+320 = 350
+  with write 5+320 = 325u64
+spill-suite -> :spill-suite-done
+capture-param 42 99 = 42 99
+done
+Exit Result: nil

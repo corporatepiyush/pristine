@@ -1,0 +1,6 @@
+rsa 256u64 256u64 true false
+dec hello rsa
+tamper true
+bad-bits true
+done
+Exit Result: nil

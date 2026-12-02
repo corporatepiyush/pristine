@@ -1,0 +1,7 @@
+;; L4: sets (order is nondeterministic; use len and order-independent sums)
+(def s (hash-set 3 1 2 5 4))
+(def total (iter/reduce (fn [a x] (+ a x)) 0 (iter/ensure s)))
+(println "set" (len s) (len (hash-set)) (len (hash-set 1 1 1)))
+(println "sum" total)
+(println "dup-sum" (iter/reduce (fn [a x] (+ a x)) 0 (iter/ensure (hash-set 7 7 7 8))))
+(println "done")

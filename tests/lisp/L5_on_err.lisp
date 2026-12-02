@@ -1,0 +1,10 @@
+;; L5: with/dispose and :on-err preserving the original error
+(def step1 (fn [x] (ok (+ x 10))))
+(def step2 (fn [x] (err :second "bad second")))
+(def with-onerr (fn [] (with [s (sys.io/open "mem://x" 3u32)] (step2? 1)) (:on-err [e] (ok e))))
+(def ok-with (fn [] (with [s (sys.io/open "mem://y" 3u32)] (ok 7))))
+(def err-with (fn [] (with [s (sys.io/open "mem://z" 3u32)] (step2? 1))))
+(println "with-ok" (ok-with))
+(println "with-err" (err-with))
+(println "on-err" (with-onerr))
+(println "done")

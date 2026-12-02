@@ -1,0 +1,35 @@
+# Linux build/test environment for the Pristine Swift interpreter.
+#
+# Pinned image: docker.io/library/swift:6.4.3-bookworm
+#   (closest published tag to the macOS reference toolchain, Swift 6.4.2)
+#   tag digest sha256:92d8f5e313f768e936e0944ceca3c31bd93ff5be9d7453b4838098b49db8b38b
+#   image id  af18696323450d5b729ef17254aae93beab828d3e5d3f16f9f71f86b522117a5
+# Digest is pinned below; update only through a reviewed change.
+#
+# Build:
+#   podman build -t pristine-linux -f Dockerfile.linux .
+# Use:
+#   podman run --rm -v "$PWD":/src:Z -w /src pristine-linux \
+#     swift build -c release
+
+FROM docker.io/library/swift:6.4.3-bookworm@sha256:92d8f5e313f768e936e0944ceca3c31bd93ff5be9d7453b4838098b49db8b38b
+
+# lldb ships inside the official Swift toolchain image (verified with
+# `command -v lldb`); install only the extras used by the harness.
+# `time` gives `/usr/bin/time -v` RSS/CPU reporting; procps provides ps/pgrep.
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends time procps util-linux ca-certificates gawk python3 zlib1g-dev libssl-dev libargon2-dev libzstd-dev liblz4-dev \
+ && rm -rf /var/lib/apt/lists/*
+
+# Sanity: fail the build early if the toolchain is unusable.
+RUN swift --version && (command -v lldb || echo "WARNING: lldb missing")
+
+# Portability shim: Swift's Linux Glibc modulemap omits <sys/epoll.h>,
+# <sys/eventfd.h> and <sys/sendfile.h>. Baking the CLinuxExtras module into
+# /usr/local/include (a default Clang importer search path) means the plain
+# `swiftc -O -parse-as-library -swift-version 6 lisp.swift` invocation works
+# without extra flags. `-I /src/Sources/CLinuxExtras` also works when building
+# from the repository root.
+COPY Sources/CLinuxExtras /usr/local/include/CLinuxExtras
+
+WORKDIR /src

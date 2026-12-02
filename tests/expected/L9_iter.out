@@ -1,0 +1,10 @@
+map [1 4 9 16]
+filter [2 4 6]
+take [10 20 30] [1 2]
+reduce 15 100
+chain 90
+gen [0 1 2 3 4] []
+gen-take [0 1 2]
+ensure 3u64 3u64
+done
+Exit Result: nil

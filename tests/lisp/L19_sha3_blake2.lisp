@@ -1,0 +1,7 @@
+;; L19: SHA-3 and BLAKE2 digests (OpenSSL, known "abc" vectors)
+(def abc (str->u8 "abc"))
+(println "sha3-256" (crypto/hex (crypto/sha3-256 abc)))
+(println "sha3-512" (crypto/hex (crypto/sha3-512 abc)))
+(println "blake2b" (crypto/hex (crypto/blake2b-512 abc)))
+(println "blake2s" (crypto/hex (crypto/blake2s-256 abc)))
+(println "done")

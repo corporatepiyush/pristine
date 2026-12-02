@@ -1,0 +1,10 @@
+;; L9: iterator adapters added in Wave 1 B
+(println "drop" (iter/into-array (iter/drop 2 [1 2 3 4 5])))
+(println "chain" (iter/into-array (iter/chain [1 2] [3 4])))
+(println "enum" (iter/into-array (iter/enumerate [:a :b])))
+(println "zip" (iter/into-array (iter/zip [1 2 3] [:a :b])))
+(println "step" (iter/into-array (iter/step-by 2 [0 1 2 3 4 5 6])))
+(println "dedupe" (iter/into-array (iter/dedupe [1 1 2 2 1 3 3])))
+(println "range" (iter/into-array (iter/range 0 5)) (iter/into-array (iter/range 5 0 -2)))
+(println "repeat" (iter/into-array (iter/repeat :x 3)))
+(println "done")

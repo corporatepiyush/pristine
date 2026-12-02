@@ -1,0 +1,5 @@
+self-tail 100000
+sum 50005000
+nontail 500
+done
+Exit Result: nil

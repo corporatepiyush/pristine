@@ -1,0 +1,8 @@
+deflate true true
+gzip true true
+empty 0u64
+limit true
+bad true
+version true
+done
+Exit Result: nil

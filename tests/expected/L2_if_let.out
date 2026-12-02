@@ -1,0 +1,10 @@
+if 1 2 2 1 1
+if-else-missing nil
+when 3 nil
+unless 5 nil
+do 3 nil
+let 2
+shadow 2 2
+cond 3 9 nil
+done
+Exit Result: nil

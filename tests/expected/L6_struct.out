@@ -1,0 +1,10 @@
+fields 1u8 2u16 3u32 4u64 -5i32 6.5
+sizeof 32u16
+kw-ctor 8u8 7u32
+small 2u16
+mutated 99u32
+u8-mutate 200u8
+unknown (err :unknown-field "nope")
+ptr false
+done
+Exit Result: nil

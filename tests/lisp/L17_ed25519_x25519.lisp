@@ -1,0 +1,16 @@
+;; L17: Ed25519 (RFC 8032 vector) and X25519 (RFC 7748 vector)
+(def edpriv (crypto/unhex "9d61b19deffd5a60ba844af492ec2cc44449c5697b326919703bac031cae7f60"))
+(def edpub (crypto/unhex "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a"))
+(def sig (crypto/ed25519-sign edpriv (u8-array 0)))
+(println "ed25519" (crypto/hex sig)
+  (crypto/ed25519-verify edpub (u8-array 0) sig)
+  (crypto/ed25519-verify edpub (str->u8 "x") sig))
+
+(def alice (crypto/unhex "77076d0a7318a57d3c16c17251b26645df4c2f87ebc0992ab177fba51db92c2a"))
+(def bob-pub (crypto/unhex "de9edb7d7b7dc1b4d35b61c2ece435373f8343c85b78674dadfc7e146f882b4f"))
+(println "x25519" (crypto/hex (crypto/x25519 alice bob-pub)))
+
+(def kp (crypto/ed25519-keygen))
+(println "keygen" (crypto/ed25519-verify (get kp :public) (str->u8 "m")
+  (crypto/ed25519-sign (get kp :private) (str->u8 "m"))))
+(println "done")

@@ -1,0 +1,11 @@
+nested [[1 2] [3 [4 5]]]
+commas [1 2 3] 3u64
+multiline ab
+dispatch 3u64 3u64 2u64
+graph-lit 2u64
+empty-forms nil [] {}
+nested-quote [quote x] [quote y]
+deep 21
+dashes 2 -> foo->bar
+done
+Exit Result: nil

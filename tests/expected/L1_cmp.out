@@ -1,0 +1,7 @@
+ints true false true true false true
+cross true true true true true true
+unsigned-big false true
+strings true false true
+bool-nil true true false
+done
+Exit Result: nil

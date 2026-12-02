@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "suite": "C2SP/wycheproof",
+  "commit": "c0cfeee0654850a5f407628a00381e6e685227cd",
+  "commitDate": "2026-11-29",
+  "source": "https://github.com/C2SP/wycheproof",
+  "license": "Apache-2.0",
+  "licenseNote": "Wycheproof is distributed under the Apache License 2.0. The upstream LICENSE text is vendored at wycheproof/LICENSE; vector files retain their upstream header and notes. See SecurityVectors/README.md.",
+  "refreshed": "2026-12-01",
+  "resultPolicy": {
+    "valid": "must decrypt/verify/match exactly; anything else is a harness failure",
+    "invalid": "must error/differ/reject; accepting or matching is a harness failure",
+    "acceptable": "AEAD/HMAC/HKDF: reject is required by this harness. Ed25519: PRISTINE policy rejects the eight small-order/identity public-key encodings (tcIds 152-159) before OpenSSL, so those acceptable cases are rejected; this is a local hardening choice, not an RFC 8032 conformance claim. The 21 mixed-order cases (a prime-order point plus a torsion point, tcIds 160-180) remain accepted: rejecting them needs prime-order subgroup arithmetic ([L]A = O), which the validation layer does not implement. Both categories are asserted by swift test and documented in docs/ED25519.md."
+  },
+  "trimmed": "Groups, not cases, are trimmed. AES keeps keySize=256/ivSize=96/tagSize=128 because the builtin requires a 12-byte nonce and a full 16-byte tag. HMAC keeps tagSize=256 because the builtin returns a full 32-byte MAC and exposes no truncated-tag verification. HKDF and Ed25519 keep every group. Exact counts and hashes below are checked by swift test.",
+  "files": [
+    {
+      "path": "wycheproof/aes_gcm_256_test.json",
+      "kind": "vectors",
+      "algorithm": "AES-256-GCM",
+      "upstreamPath": "testvectors_v1/aes_gcm_test.json",
+      "url": "https://raw.githubusercontent.com/C2SP/wycheproof/c0cfeee0654850a5f407628a00381e6e685227cd/testvectors_v1/aes_gcm_test.json",
+      "selection": {
+        "keySize": 256,
+        "ivSize": 96,
+        "tagSize": 128
+      },
+      "trimNote": "One group (keySize 256, 96-bit IV, 128-bit tag) is vendored: 39 valid and 27 invalid/tampered cases. Variable-length nonce and non-96-bit-IV groups are excluded because crypto/aead-seal/open requires a 12-byte nonce; truncated-tag groups are excluded because the API always emits and consumes a 16-byte tag. Those excluded groups are not claimed covered.",
+      "sha256": "fc4bf62d1be219d23913e7577290cf72d444d652c40c3307f09c6091b50abc5b",
+      "upstreamSha256": "985e5ecc172e181eaf49e89508b9470dcf478002eb7e8559c707eb42dc97dfe7",
+      "groups": 1,
+      "cases": 66,
+      "valid": 39,
+      "invalid": 27,
+      "acceptable": 0
+    },
+    {
+      "path": "wycheproof/hmac_sha256_test.json",
+      "kind": "vectors",
+      "algorithm": "HMAC-SHA256",
+      "upstreamPath": "testvectors_v1/hmac_sha256_test.json",
+      "url": "https://raw.githubusercontent.com/C2SP/wycheproof/c0cfeee0654850a5f407628a00381e6e685227cd/testvectors_v1/hmac_sha256_test.json",
+      "selection": {
+        "tagSize": 256
+      },
+      "trimNote": "Three groups (keySize 128/256/520, tagSize 256) are vendored: 33 valid and 54 invalid cases. tagSize=128 groups are excluded because crypto/hmac-sha256 always returns a full 32-byte MAC and there is no truncated-tag verification surface.",
+      "sha256": "79525bb5e9969dc1e2d77f37659d52ad2d4c2c873337d0b059aac2d1e32bed26",
+      "upstreamSha256": "2d201cfa61d1bf95e6f5d07d96634b4a348b31e8eaa277ad7c8d09677b7a743f",
+      "groups": 3,
+      "cases": 87,
+      "valid": 33,
+      "invalid": 54,
+      "acceptable": 0
+    },
+    {
+      "path": "wycheproof/hkdf_sha256_test.json",
+      "kind": "vectors",
+      "algorithm": "HKDF-SHA256",
+      "upstreamPath": "testvectors_v1/hkdf_sha256_test.json",
+      "url": "https://raw.githubusercontent.com/C2SP/wycheproof/c0cfeee0654850a5f407628a00381e6e685227cd/testvectors_v1/hkdf_sha256_test.json",
+      "selection": {},
+      "trimNote": "All five groups are vendored (86 cases): RFC 5869, empty salt, maximal output size, output collision, and size-too-large rejection.",
+      "sha256": "1ba8a327910fcc9eceff6b134af514b98d02f865867862586af42412212f4134",
+      "upstreamSha256": "bb2b462a38b251cb52a2aede706d6d4b62b26864f4e80c95497507ddb07c5f1e",
+      "groups": 5,
+      "cases": 86,
+      "valid": 83,
+      "invalid": 3,
+      "acceptable": 0
+    },
+    {
+      "path": "wycheproof/ed25519_test.json",
+      "kind": "vectors",
+      "algorithm": "Ed25519",
+      "upstreamPath": "testvectors_v1/ed25519_test.json",
+      "url": "https://raw.githubusercontent.com/C2SP/wycheproof/c0cfeee0654850a5f407628a00381e6e685227cd/testvectors_v1/ed25519_test.json",
+      "selection": {},
+      "trimNote": "All 111 groups are vendored (210 cases): valid, invalid, and acceptable (small-order/mixed-order public keys) cases.",
+      "sha256": "97787e175de720d97698d6a2cd2a01d40256eb3ba2a6614ef314b86194a247be",
+      "upstreamSha256": "ea80ffebac085e21cb9d3e903e7fa2b448d96702da5b31f061d0b83b430b74b3",
+      "groups": 111,
+      "cases": 210,
+      "valid": 117,
+      "invalid": 64,
+      "acceptable": 29
+    },
+    {
+      "path": "wycheproof/LICENSE",
+      "kind": "license",
+      "upstreamPath": "LICENSE",
+      "url": "https://raw.githubusercontent.com/C2SP/wycheproof/c0cfeee0654850a5f407628a00381e6e685227cd/LICENSE",
+      "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+      "upstreamSha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd"
+    }
+  ]
+}
